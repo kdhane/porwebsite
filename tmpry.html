@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Marie Angenet A. Dima-ano's Davao Educational Tour.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Marie Angenet A. Dima-ano | Davao Educational Tour</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --ink: #19241d;
+      --muted: #4d5c52;
+      --line: #cecfc4;
+      --accent: #d8f58c;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #42671c; outline-offset: 5px; }
+    .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem 2rem;
+      padding-block: 1.25rem;
+    }
+
+    header { border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+    .brand { font-weight: 800; text-decoration: none; }
+    section { padding-block: clamp(3rem, 8vw, 6rem); }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.05; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+    h1 { font-size: clamp(3.5rem, 10vw, 8rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.045em; }
+    h3 { font-size: 1.35rem; }
+    .intro { max-width: 43ch; font-size: 1.2rem; color: var(--muted); }
+
+    .button {
+      display: inline-block;
+      padding: .7rem 1.15rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 750;
+    }
+
+    .button:hover { background: #e8ffaf; }
+    #work, #about { border-top: 1px solid var(--line); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    article {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: #fffdf8;
+    }
+
+    .cover {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 10;
+      font: italic clamp(3.25rem, 8vw, 6rem)/1 Georgia, serif;
+      background: radial-gradient(circle at 70% 25%, #efffc6, transparent 55%), #c3dd9e;
+    }
+
+    article:nth-child(2) .cover {
+      background: radial-gradient(circle at 25% 75%, #fbebff, transparent 55%), #d5c5ed;
+    }
+
+    article:nth-child(3) .cover {
+      background: radial-gradient(circle at 70% 75%, #fff2b2, transparent 55%), #f2be91;
+    }
+
+    .card-copy { padding: 1.25rem; }
+    .card-copy p:last-child { margin-bottom: 0; color: var(--muted); }
+    .card-link {
+      display: inline-block;
+      margin-top: .9rem;
+      padding: .55rem 1rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .card-link:hover { background: #e8ffaf; }
+    .about-copy { max-width: 58ch; color: var(--muted); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .note-card {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: #fffdf8;
+    }
+
+    .note-card h3 { margin-bottom: .25rem; }
+    .note-card ul { margin: .75rem 0 0; padding-left: 1.25rem; }
+    .note-card li { margin-bottom: .35rem; }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .photo-gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: #fffdf8;
+    }
+
+    .photo-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-gallery figcaption {
+      padding: .85rem 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    #contact {
+      margin-bottom: 2.5rem;
+      padding: clamp(1.5rem, 6vw, 4rem);
+      border-radius: 1.25rem;
+      background: var(--ink);
+      color: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top">Marie Angenet A. Dima-ano</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Tour</a>
+      <a href="#gallery">Photos</a>
+      <a href="#notes">Notes</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <section aria-labelledby="hero-title">
+      <p class="eyebrow">Davao Educational Tour</p>
+      <h1 id="hero-title">Marie Angenet A. Dima-ano</h1>
+      <p class="intro">Highlights and experiences from the Davao Educational Tour.</p>
+      <a class="button" href="#gallery">View tour photos</a>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <p class="eyebrow">01 / Portfolio</p>
+      <h2 id="work-title">Tour highlights</h2>
+      <div class="grid">
+        <article>
+          <div class="cover" aria-hidden="true">01</div>
+          <div class="card-copy">
+            <p class="eyebrow">Featured project</p>
+            <h3>Davao Educational Tour</h3>
+            <p>Explore the learning experiences and memorable places visited during the tour.</p>
+            <a class="card-link" href="#gallery">View tour photos</a>
+          </div>
+        </article>
+        <article>
+          <div class="cover" aria-hidden="true">02</div>
+          <div class="card-copy">
+            <p class="eyebrow">Collaboration</p>
+            <h3>Learning Experience</h3>
+            <p>Discover new insights and knowledge gained throughout the educational journey.</p>
+            <a class="card-link" href="#about">Read about the tour</a>
+          </div>
+        </article>
+        <article>
+          <div class="cover" aria-hidden="true">03</div>
+          <div class="card-copy">
+            <p class="eyebrow">Personal project</p>
+            <h3>Memorable Moments</h3>
+            <p>Document the memorable activities and moments shared during the tour.</p>
+            <a class="card-link" href="#gallery">Explore moments</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <p class="eyebrow">02 / Photo gallery</p>
+      <h2 id="gallery-title">Davao Educational Tour</h2>
+      <div class="photo-gallery">
+        <figure>
+          <img src="tmpry-images/tour-1.jpg" alt="Tour participants gathered around a conference table">
+          <figcaption>Conference and group activity</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-2.jpg" alt="Tour participants observing an exhibit and taking photos">
+          <figcaption>Learning and discovery</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-3.jpg" alt="Tour participants attending a presentation">
+          <figcaption>Educational presentation</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-4.jpg" alt="Tour participants posing outside the Public Safety and Security Office">
+          <figcaption>Public Safety and Security Office visit</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-5.jpg" alt="Tour participants posing with red fire trucks">
+          <figcaption>Fire station visit</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-6.jpg" alt="Tour group outside the Public Safety and Security Office">
+          <figcaption>Public Safety and Security Office</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-7.jpg" alt="Tour participants listening to a guide beside a fire truck">
+          <figcaption>Fire service learning experience</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-8.jpg" alt="Tour group posing inside a fire station">
+          <figcaption>Inside the fire station</figcaption>
+        </figure>
+        <figure>
+          <img src="tmpry-images/tour-9.jpg" alt="Tour participants posing together beside fire trucks">
+          <figcaption>Fire station group photo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="notes" aria-labelledby="notes-title">
+      <p class="eyebrow">03 / Written notes</p>
+      <h2 id="notes-title">Learnings and observations</h2>
+      <div class="notes-grid">
+        <article class="note-card">
+          <p class="eyebrow">Davao City Central 911</p>
+          <h3>Units and services</h3>
+          <ul>
+            <li>They have different units such as:</li>
+            <li>Call center (accepting calls)</li>
+            <li>Emergency medical services</li>
+            <li>Urban search and rescue</li>
+            <li>Fire auxiliary service</li>
+            <li>K-9 service</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="eyebrow">Public Safety and Security Office</p>
+          <h3>Learning and observation</h3>
+          <ul>
+            <li>Public Safety and Security Office (PSO)</li>
+            <li>Known before as PSO but changed into RSSO</li>
+            <li>It was created when bombing in Davao City continues</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="eyebrow">Active System</p>
+          <h3>Learning and observations</h3>
+          <ul>
+            <li>Drone race, climate system</li>
+            <li>They found a market in Belfast</li>
+            <li>They are buying or selling implementation</li>
+            <li>That team has a Matternet Letter</li>
+            <li>International app</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="eyebrow">Public Safety and Security Office</p>
+          <h3>Radio and technology</h3>
+          <ul>
+            <li>Radio is less traditional and corded</li>
+            <li>No cost app development</li>
+            <li>Pan, build, and quality control</li>
+            <li>Give less access, internet and help</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <p class="eyebrow">04 / About</p>
+      <h2 id="about-title">About the tour</h2>
+      <p class="about-copy">
+        Marie Angenet A. Dima-ano joined the Davao Educational Tour to explore
+        the city's public service institutions, learn about their roles in the
+        community, and gain firsthand knowledge through group discussions,
+        presentations, and guided visits.
+      </p>
+      <p class="about-copy">
+        The tour also provided opportunities to observe emergency and safety
+        operations, interact with professionals, and document meaningful moments
+        with classmates. These experiences encouraged a deeper appreciation of
+        public service, teamwork, and the importance of learning beyond the classroom.
+      </p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Davao Educational Tour</h2>
+      <p>View the tour highlights and memorable learning experiences.</p>
+      <a class="button" href="#gallery">Explore highlights</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Marie Angenet A. Dima-ano | Davao Educational Tour</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
